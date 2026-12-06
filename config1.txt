@@ -1,0 +1,270 @@
+r1
+interface Serial0/0/0
+ ip address 10.10.3.1 255.255.255.0
+!
+interface Serial0/0/1
+ ip address 10.10.4.1 255.255.255.0
+!
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/1
+ ip address 10.10.5.1 255.255.255.0
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.10.5.2 
+ip route 192.168.1.0 255.255.255.0 10.10.3.2 
+ip route 192.168.2.0 255.255.255.0 10.10.4.2
+
+--------------------------------------------------
+r2
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 10.10.3.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.10.3.1
+
+------------------------------------------------------
+r3
+interface GigabitEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 10.10.4.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.10.4.1
+
+--------------------------------------------------------
+r4 ASBR
+interface Serial0/0/0
+ ip address 10.10.5.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ ip address 10.10.6.1 255.255.255.0
+!
+interface Serial0/1/0
+ ip address 10.10.7.1 255.255.255.0
+!
+interface Serial0/1/1
+ ip address 10.10.8.1 255.255.255.0
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ redistribute static subnets 
+ network 10.10.8.0 0.0.0.255 area 0
+ network 10.10.7.0 0.0.0.255 area 0
+ network 10.10.6.0 0.0.0.255 area 0
+ network 10.10.5.0 0.0.0.255 area 0
+!
+ip classless
+ip route 10.10.4.0 255.255.255.0 10.10.5.1 
+ip route 10.10.3.0 255.255.255.0 10.10.5.1 
+ip route 192.168.2.0 255.255.255.0 10.10.5.1 
+ip route 192.168.1.0 255.255.255.0 10.10.5.1
+
+-------------------------------------------------------
+r5
+interface GigabitEthernet0/0
+ ip address 192.168.3.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 10.10.6.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.10.6.0 0.0.0.255 area 0
+ network 192.168.3.0 0.0.0.255 area 3
+
+------------------------------------------------
+r6
+interface GigabitEthernet0/0
+ ip address 192.168.4.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 10.10.7.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.168.4.0 0.0.0.255 area 4
+ network 10.10.7.0 0.0.0.255 area 0
+
+----------------------------------------------
+r7
+interface Serial0/0/0
+ ip address 10.10.8.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ ip address 10.10.9.1 255.255.255.0
+!
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ area 1 virtual-link 2.2.2.2
+ network 10.10.8.0 0.0.0.255 area 0
+ network 10.10.9.0 0.0.0.255 area 1
+
+-------------------------------------------------
+r8
+interface GigabitEthernet0/0
+ ip address 192.168.5.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 10.10.9.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 2.2.2.2
+ log-adjacency-changes
+ area 1 virtual-link 3.3.3.3
+ area 2 virtual-link 3.3.3.3
+ network 10.10.9.0 0.0.0.255 area 1
+ network 192.168.5.0 0.0.0.255 area 2
